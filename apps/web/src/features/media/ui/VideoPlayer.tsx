@@ -17,7 +17,7 @@ interface VideoPlayerProps {
 const LOAD_TIMEOUT_MS = 15_000;
 
 function buildEmbedSrc(base: string, episodeNumber?: number): string {
-  if (!episodeNumber) return base;
+  if (!Number.isSafeInteger(episodeNumber) || (episodeNumber ?? 0) <= 0) return base;
   const url = new URL(base);
   url.searchParams.set("episode", String(episodeNumber));
   return url.toString();
@@ -25,6 +25,7 @@ function buildEmbedSrc(base: string, episodeNumber?: number): string {
 
 export function VideoPlayer({ embedUrl, episodeNumber, ageRating, onEnded, className }: VideoPlayerProps) {
   const iframeRef = useRef<HTMLIFrameElement>(null);
+  const expectedOriginRef = useRef<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [timedOut, setTimedOut] = useState(false);
   // Форс-ремонт iframe при retry: меняем ключ → React пересоздаёт элемент
@@ -41,6 +42,12 @@ export function VideoPlayer({ embedUrl, episodeNumber, ageRating, onEnded, class
   useEffect(() => {
     const onMessage = (e: MessageEvent) => {
       if (!iframeRef.current || e.source !== iframeRef.current.contentWindow) return;
+
+      // WindowProxy остаётся тем же после навигации iframe. Поэтому одной
+      // проверки e.source недостаточно: проверяем и origin отправителя.
+      const expectedOrigin = expectedOriginRef.current;
+      if (!expectedOrigin || e.origin !== expectedOrigin) return;
+
       let data: unknown = e.data;
       if (typeof data === "string") {
         try {
@@ -59,6 +66,7 @@ export function VideoPlayer({ embedUrl, episodeNumber, ageRating, onEnded, class
 
   const safeUrl = getSafeEmbedUrl(embedUrl);
   const src = safeUrl ? buildEmbedSrc(safeUrl, episodeNumber) : null;
+  expectedOriginRef.current = src ? new URL(src).origin : null;
 
   const handleLoad = useCallback(() => {
     setLoading(false);

@@ -3,6 +3,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { contactMessageEndpointUrl } from "@/shared/lib/cms";
 import { getClientIp } from "@/shared/lib/client-ip";
 import { EMAIL_RE } from "@/shared/lib/validation";
+import { isSameOriginRequest } from "@/shared/lib/request-origin";
 
 /**
  * POST /api/contact
@@ -22,6 +23,7 @@ const NAME_MAX = 100;
 const EMAIL_MAX = 200;
 const MESSAGE_MIN = 10;
 const MESSAGE_MAX = 5000;
+const MAX_BODY_BYTES = 8 * 1024;
 
 // Простой in-memory rate-limit: не более 3 писем в час с одного IP.
 // Сбрасывается при рестарте процесса — этого достаточно, чтобы отсечь
@@ -58,6 +60,15 @@ function isRateLimited(ip: string): boolean {
 const CMS_TIMEOUT_MS = 10_000;
 
 export async function POST(request: NextRequest) {
+  if (!isSameOriginRequest(request)) {
+    return NextResponse.json({ message: "Запрос отклонён" }, { status: 403 });
+  }
+
+  const declaredLength = Number(request.headers.get("content-length"));
+  if (Number.isFinite(declaredLength) && declaredLength > MAX_BODY_BYTES) {
+    return NextResponse.json({ message: "Слишком большой запрос" }, { status: 413 });
+  }
+
   // Адрес берём справа (x-forwarded-for слева подделывается клиентом).
   const ip = getClientIp(request);
 
@@ -70,7 +81,11 @@ export async function POST(request: NextRequest) {
 
   let body: unknown;
   try {
-    body = await request.json();
+    const rawBody = await request.text();
+    if (new TextEncoder().encode(rawBody).byteLength > MAX_BODY_BYTES) {
+      return NextResponse.json({ message: "Слишком большой запрос" }, { status: 413 });
+    }
+    body = JSON.parse(rawBody);
   } catch {
     return NextResponse.json({ message: "Некорректный запрос" }, { status: 400 });
   }

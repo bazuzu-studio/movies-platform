@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowLeft, Eye, EyeOff } from "lucide-react";
 import { toast } from "sonner";
@@ -18,6 +18,14 @@ export function EditProfileClient() {
 
   const [submitting, setSubmitting] = useState(false);
 
+  // AuthContext загружает пользователя асинхронно: синхронизируем форму
+  // после получения сессии, не оставляя поля пустыми после первого рендера.
+  useEffect(() => {
+    if (!user) return;
+    setName(user.name ?? "");
+    setEmail(user.email ?? "");
+  }, [user?.id, user?.name, user?.email]);
+
   // Хуки выше return: иначе их число меняется между рендерами (Rules of Hooks).
   if (!user) return null;
 
@@ -25,6 +33,14 @@ export function EditProfileClient() {
     e.preventDefault();
     setSubmitting(true);
     try {
+      if (!name.trim()) {
+        toast.error("Введите имя");
+        return;
+      }
+      if (!email.trim()) {
+        toast.error("Введите email");
+        return;
+      }
       if (password) {
         const passwordError = validatePassword(password);
         if (passwordError) {
@@ -54,16 +70,25 @@ export function EditProfileClient() {
 
       <form onSubmit={handleSubmit} className="max-w-md flex flex-col gap-5">
         <div>
-          <label className="block text-sm font-medium text-[#A1A1AA] mb-2">Имя</label>
+          <label htmlFor="profile-name" className="block text-sm font-medium text-[#A1A1AA] mb-2">Имя</label>
           <input
+            id="profile-name"
+            name="name"
+            autoComplete="name"
+            required
+            maxLength={100}
             value={name}
             onChange={(e) => setName(e.target.value)}
             className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white outline-none focus:border-[#EF4A4F]/50 transition-colors"
           />
         </div>
         <div>
-          <label className="block text-sm font-medium text-[#A1A1AA] mb-2">Email</label>
+          <label htmlFor="profile-email" className="block text-sm font-medium text-[#A1A1AA] mb-2">Email</label>
           <input
+            id="profile-email"
+            name="email"
+            autoComplete="email"
+            required
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
@@ -71,9 +96,12 @@ export function EditProfileClient() {
           />
         </div>
         <div>
-          <label className="block text-sm font-medium text-[#A1A1AA] mb-2">Новый пароль</label>
+          <label htmlFor="profile-password" className="block text-sm font-medium text-[#A1A1AA] mb-2">Новый пароль</label>
           <div className="relative">
             <input
+              id="profile-password"
+              name="new-password"
+              autoComplete="new-password"
               type={showPass ? "text" : "password"}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
@@ -83,7 +111,9 @@ export function EditProfileClient() {
             <button
               type="button"
               onClick={() => setShowPass(!showPass)}
-              className="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 text-[#8E8E98] hover:text-white"
+              aria-label={showPass ? "Скрыть пароль" : "Показать пароль"}
+              aria-pressed={showPass}
+              className="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 text-[#8E8E98] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EF4A4F]"
             >
               {showPass ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
             </button>

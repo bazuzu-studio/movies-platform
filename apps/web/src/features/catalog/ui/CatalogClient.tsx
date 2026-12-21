@@ -141,6 +141,7 @@ export function CatalogClient({
 
   const [loading, setLoading] = useState(false);
   const [loadingMore, setLoadingMore] = useState(false);
+  const [loadError, setLoadError] = useState<string | null>(null);
 
   const requestIdRef = useRef(0);
   const isFirstFetchRef = useRef(true);
@@ -227,6 +228,7 @@ export function CatalogClient({
     const timer = window.setTimeout(async () => {
       try {
         setLoading(true);
+        setLoadError(null);
 
         const params = buildContentParams(1, {
           typeFilter,
@@ -263,6 +265,7 @@ export function CatalogClient({
           return;
         }
         console.error("CatalogClient: failed to load filtered content", error);
+        setLoadError("Не удалось обновить каталог. Проверьте соединение и измените фильтры или повторите попытку.");
       } finally {
         if (requestId === requestIdRef.current) {
           setLoading(false);
@@ -536,6 +539,12 @@ export function CatalogClient({
       </div>
 
       {/* Results count totalDocs*/}
+      {loadError && (
+        <p role="alert" className="mb-4 rounded-xl border border-red-400/20 bg-red-400/[0.06] px-4 py-3 text-sm text-red-200">
+          {loadError}
+        </p>
+      )}
+
       <div className="mb-5 flex items-center justify-between">
     <p className="text-sm text-[#8E8E98]">
       Найдено:{" "}

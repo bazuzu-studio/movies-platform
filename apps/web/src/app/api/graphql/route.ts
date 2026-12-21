@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 
 import { getClientIp } from "@/shared/lib/client-ip";
+import { isSameOriginRequest } from "@/shared/lib/request-origin";
 
 /**
  * POST /api/graphql — прокси к GraphQL CMS для браузерных запросов
@@ -13,9 +14,9 @@ import { getClientIp } from "@/shared/lib/client-ip";
  * сервером напрямую (src/lib/api.ts).
  *
  * Защита:
- *  - принимаем только same-origin запросы (Sec-Fetch-Site / Origin): прокси
- *    сам подставляет Origin сайта для CSRF-проверки CMS, поэтому без этой
- *    проверки «чужой» Origin от браузера терялся бы;
+ *  - принимаем только same-origin запросы (Sec-Fetch-Site / Origin):
+ *    запрос без обоих заголовков также отклоняется, поскольку endpoint
+ *    предназначен для браузерного клиента и работает с auth-cookie;
  *  - пробрасываем только cookie payload-token (не весь заголовок Cookie),
  *    Content-Type и IP клиента (x-forwarded-for);
  *  - размер тела ограничен в БАЙТАХ и проверяется до полного чтения.
@@ -46,24 +47,6 @@ function json(body: unknown, status: number) {
   return NextResponse.json(body, { status, headers: { "Cache-Control": "no-store" } });
 }
 
-/** Запрос пришёл с нашего же сайта (а не с чужой страницы / сторонним клиентом из браузера). */
-function isSameOrigin(request: NextRequest): boolean {
-  const fetchSite = request.headers.get("sec-fetch-site");
-  if (fetchSite) return fetchSite === "same-origin";
-
-  // Старые браузеры без Sec-Fetch-*: сверяем хост Origin с хостом запроса
-  // (так работает и www.otakuum.ru, если он обслуживается тем же сервисом).
-  const origin = request.headers.get("origin");
-  if (!origin) return true; // не браузерный клиент (curl, SSR) — cookie-CSRF невозможен
-
-  const host = request.headers.get("x-forwarded-host") ?? request.headers.get("host");
-  try {
-    return Boolean(host) && new URL(origin).host === host;
-  } catch {
-    return false;
-  }
-}
-
 /** Читает тело с жёстким лимитом в байтах; null — лимит превышен. */
 async function readBodyLimited(request: NextRequest, maxBytes: number): Promise<string | null> {
   const declared = Number(request.headers.get("content-length"));
@@ -89,7 +72,7 @@ async function readBodyLimited(request: NextRequest, maxBytes: number): Promise<
 }
 
 export async function POST(request: NextRequest) {
-  if (!isSameOrigin(request)) {
+  if (!isSameOriginRequest(request)) {
     return json({ errors: [{ message: "Forbidden" }] }, 403);
   }
 

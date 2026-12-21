@@ -4,10 +4,10 @@ import {
   getContentBySlug,
   getContentList,
   getSimilarContent,
-} from "@/lib/api";
-import { MovieDetailClient } from "@/components/pages/MovieDetailClient";
-import { contentJsonLd, jsonLdString } from "@/lib/jsonld";
-import { buildContentMetadata } from "@/lib/seo";
+} from "@/features/media/api/client";
+import { MovieDetailClient } from "@/features/movie/ui/MovieDetailClient";
+import { contentJsonLd, jsonLdString } from "@/shared/lib/jsonld";
+import { buildContentMetadata } from "@/shared/lib/seo";
 
 interface Props {
   params: Promise<{ slug: string }>;

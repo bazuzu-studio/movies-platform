@@ -5,9 +5,9 @@ import { Suspense } from "react";
 import {
   getContentList,
   getGenres,
-} from "@/lib/api";
-import { CatalogClient } from "@/components/pages/CatalogClient";
-import { parseReleaseStatus } from "@/lib/release-status";
+} from "@/features/media/api/client";
+import { CatalogClient } from "@/features/catalog/ui/CatalogClient";
+import { parseReleaseStatus } from "@/features/media/model/release-status";
 
 export const metadata: Metadata = {
   title: "Каталог фильмов и сериалов",

@@ -2,8 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import React from "react";
 import "./globals.css";
-import { Providers } from "@/components/providers/Providers";
-import { AppChrome } from "@/components/chrome/AppChrome";
+import { Providers } from "@/shared/providers/Providers";
+import { AppChrome } from "@/shared/layout/AppChrome";
 
 
 // next/font самостоятельно скачивает и самостоятельно хостит шрифт при сборке

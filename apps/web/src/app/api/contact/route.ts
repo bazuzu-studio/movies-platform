@@ -1,8 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 
-import { contactMessageEndpointUrl } from "@/lib/cms";
-import { getClientIp } from "@/lib/client-ip";
-import { EMAIL_RE } from "@/lib/validation";
+import { contactMessageEndpointUrl } from "@/shared/lib/cms";
+import { getClientIp } from "@/shared/lib/client-ip";
+import { EMAIL_RE } from "@/shared/lib/validation";
 
 /**
  * POST /api/contact

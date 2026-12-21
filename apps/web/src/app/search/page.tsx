@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { SearchClient } from "@/components/pages/SearchClient";
+import { SearchClient } from "@/features/search/ui/SearchClient";
 import { Suspense } from "react";
 
 export const metadata: Metadata = {

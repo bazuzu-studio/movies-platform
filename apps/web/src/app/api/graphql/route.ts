@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 
-import { getClientIp } from "@/lib/client-ip";
+import { getClientIp } from "@/shared/lib/client-ip";
 
 /**
  * POST /api/graphql — прокси к GraphQL CMS для браузерных запросов

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ContactClient } from "@/components/pages/ContactClient";
+import { ContactClient } from "@/features/contact/ui/ContactClient";
 
 export const metadata: Metadata = {
   title: "Связаться с нами",

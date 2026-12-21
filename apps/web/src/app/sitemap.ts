@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { getSitemapEntries } from "@/lib/api";
+import { getSitemapEntries } from "@/features/media/api/client";
 
 // Список тайтлов берётся из CMS: не фиксируем его на этапе сборки.
 export const dynamic = "force-dynamic";

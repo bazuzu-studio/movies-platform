@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
-import { getSchedule, type ScheduleEntry } from "@/lib/api";
-import { ScheduleClient } from "@/components/pages/ScheduleClient";
+import { getSchedule, type ScheduleEntry } from "@/features/media/api/client";
+import { ScheduleClient } from "@/features/schedule/ui/ScheduleClient";
 
 export const metadata: Metadata = {
   title: "Расписание выхода серий аниме",

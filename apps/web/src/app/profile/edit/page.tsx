@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { EditProfileClient } from "@/components/pages/EditProfileClient";
-import { RequireAuth } from "@/components/pages/RequireAuth";
+import { EditProfileClient } from "@/features/profile/ui/EditProfileClient";
+import { RequireAuth } from "@/features/auth/ui/RequireAuth";
 
 export const metadata: Metadata = {
   title: "Редактировать профиль",

@@ -4,9 +4,9 @@ import {
   getContentList,
   type ContentListFilters,
   type ContentSort,
-} from "@/lib/api";
-import { RELEASE_STATUSES } from "@/lib/release-status";
-import { isValidYearFilter } from "@/lib/api";
+} from "@/features/media/api/client";
+import { RELEASE_STATUSES } from "@/features/media/model/release-status";
+import { isValidYearFilter } from "@/features/media/api/client";
 
 const SORT_VALUES: ContentSort[] = [
   "popular",

@@ -1,4 +1,4 @@
-import { CatalogGridSkeleton } from "@/components/ui/Skeletons";
+import { CatalogGridSkeleton } from "@/shared/ui/Skeletons";
 
 export default function Loading() {
   return <CatalogGridSkeleton />;

@@ -1,4 +1,4 @@
-import { HeroSkeleton, ContentRowSkeleton } from "@/components/ui/Skeletons";
+import { HeroSkeleton, ContentRowSkeleton } from "@/shared/ui/Skeletons";
 
 export default function Loading() {
   return (

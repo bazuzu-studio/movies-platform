@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { FavoritesClient } from "@/components/pages/FavoritesClient";
-import { RequireAuth } from "@/components/pages/RequireAuth";
+import { FavoritesClient } from "@/features/favorites/ui/FavoritesClient";
+import { RequireAuth } from "@/features/auth/ui/RequireAuth";
 
 export const metadata: Metadata = {
   title: "Избранное",

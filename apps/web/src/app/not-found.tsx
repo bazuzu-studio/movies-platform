@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { Btn } from "@/components/ui/Btn";
+import { Btn } from "@/shared/ui/Btn";
 
 export default function NotFound() {
   return (

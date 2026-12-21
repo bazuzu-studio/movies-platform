@@ -1,8 +1,8 @@
 
 import type { Metadata } from "next";
 
-import { getContentList, getHeroItem, getSchedule, type ContentListResult } from "@/lib/api";
-import { HomeClient } from "@/components/pages/HomeClient";
+import { getContentList, getHeroItem, getSchedule, type ContentListResult } from "@/features/media/api/client";
+import { HomeClient } from "@/features/home/ui/HomeClient";
 
 export const metadata: Metadata = {
   title: "Главная",

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { ResetPasswordClient } from "@/components/pages/ResetPasswordClient";
+import { ResetPasswordClient } from "@/features/auth/ui/ResetPasswordClient";
 
 export const metadata: Metadata = {
   title: "Новый пароль",

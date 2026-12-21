@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { LoginClient } from "@/components/pages/LoginClient";
+import { LoginClient } from "@/features/auth/ui/LoginClient";
 
 export const metadata: Metadata = {
   title: "Вход",

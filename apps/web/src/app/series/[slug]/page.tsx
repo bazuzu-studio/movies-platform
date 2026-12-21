@@ -1,13 +1,13 @@
-import { contentJsonLd, jsonLdString } from "@/lib/jsonld";
-import { buildContentMetadata } from "@/lib/seo";
+import { contentJsonLd, jsonLdString } from "@/shared/lib/jsonld";
+import { buildContentMetadata } from "@/shared/lib/seo";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import {
   getContentBySlug,
   getContentList,
   getSimilarContent,
-} from "@/lib/api";
-import { SeriesDetailClient } from "@/components/pages/SeriesDetailClient";
+} from "@/features/media/api/client";
+import { SeriesDetailClient } from "@/features/series/ui/SeriesDetailClient";
 
 interface Props {
   params: Promise<{ slug: string }>;

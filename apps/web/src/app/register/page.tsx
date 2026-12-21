@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { RegisterClient } from "@/components/pages/RegisterClient";
+import { RegisterClient } from "@/features/auth/ui/RegisterClient";
 
 export const metadata: Metadata = {
   title: "Регистрация",

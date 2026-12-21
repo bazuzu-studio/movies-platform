@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { getContentList } from "@/lib/api";
-import { ProfileClient } from "@/components/pages/ProfileClient";
-import { RequireAuth } from "@/components/pages/RequireAuth";
+import { getContentList } from "@/features/media/api/client";
+import { ProfileClient } from "@/features/profile/ui/ProfileClient";
+import { RequireAuth } from "@/features/auth/ui/RequireAuth";
 
 export const metadata: Metadata = {
 title: "Профиль",

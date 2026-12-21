@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 
-import { getSeasonSources } from "@/lib/api";
+import { getSeasonSources } from "@/features/media/api/client";
 
 /**
  * GET /api/episode-sources?season=<id сезона>

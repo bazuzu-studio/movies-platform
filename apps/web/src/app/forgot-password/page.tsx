@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ForgotPasswordClient } from "@/components/pages/ForgotPasswordClient";
+import { ForgotPasswordClient } from "@/features/auth/ui/ForgotPasswordClient";
 
 export const metadata: Metadata = {
   title: "Восстановление пароля",

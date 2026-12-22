@@ -1,3 +1,4 @@
+import { publishedByStatus } from '@/access/publishedOrEditor'
 import { admin } from '@/access/admin'
 import { editor } from '@/access/editor'
 import type { CollectionConfig } from 'payload'
@@ -26,8 +27,8 @@ export const EpisodeSources: CollectionConfig = {
     defaultColumns: ['episode', 'voiceover', 'playerLink', 'firstSeenAt'],
   },
   access: {
-    // Как у episodes: ссылки на плеер читаются публично (сайт запрашивает их без входа).
-    read: () => true,
+    // Только для опубликованных тайтлов — см. access/publishedOrEditor.ts.
+    read: publishedByStatus('episode.season.content._status'),
     create: editor,
     update: editor,
     delete: admin,

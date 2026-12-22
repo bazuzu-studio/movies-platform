@@ -37,6 +37,8 @@ export const Content: CollectionConfig = {
     // Анонимы видят только опубликованное (_status = 'published'),
     // admin/editor — всё, включая черновики. См. access/publishedOrEditor.ts.
     read: publishedOrEditor,
+    // Без этого историю версий (включая черновики) читал любой вошедший пользователь.
+    readVersions: editor,
     create: editor,
     update: editor,
     delete: admin,

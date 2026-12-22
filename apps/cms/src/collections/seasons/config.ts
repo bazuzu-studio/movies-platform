@@ -1,3 +1,4 @@
+import { publishedByStatus } from '@/access/publishedOrEditor'
 import { admin } from '@/access/admin'
 import { editor } from '@/access/editor'
 import type { CollectionConfig } from 'payload'
@@ -11,7 +12,8 @@ export const Seasons: CollectionConfig = {
     defaultColumns: ['content', 'seasonNumber', 'releaseYear'],
   },
   access: {
-    read: () => true,
+    // Только для опубликованных тайтлов — см. access/publishedOrEditor.ts.
+    read: publishedByStatus('content._status'),
     create: editor,
     update: editor,
     delete: admin,

@@ -2,21 +2,25 @@ import type { Access } from 'payload'
 import { checkRole } from './checkRole'
 
 /**
- * Чтение коллекций с включёнными черновиками (versions.drafts).
+ * Видимость черновиков: анонимы и обычные пользователи видят только то, что
+ * относится к опубликованному тайтлу, admin/editor — всё.
  *
- * С `read: () => true` черновики (`_status = 'draft'`) были доступны любому
- * через публичный API. Здесь анонимы и обычные пользователи видят только
- * опубликованное, admin/editor — всё.
+ * `statusPath` — путь от документа до `_status` тайтла (content). У дочерних
+ * коллекций (сезоны, серии, источники, озвучки) своего статуса нет, поэтому
+ * он проверяется по родителю: иначе серии и ссылки на плеер скрытого тайтла
+ * читались напрямую через API.
  *
- * Аварийный выключатель: CONTENT_PUBLIC_DRAFTS=true возвращает прежнее
- * поведение (например, пока пайплайн ещё не пишет `_status = 'published'`
- * в новые записи — см. DOKPLOY_UPDATE.md).
+ * Аварийный выключатель: CONTENT_PUBLIC_DRAFTS=true открывает всё (например,
+ * пока пайплайн ещё не пишет `_status = 'published'` — см. DOKPLOY_UPDATE.md).
  */
-const allowPublicDrafts = process.env.CONTENT_PUBLIC_DRAFTS === 'true'
+export const publishedByStatus =
+  (statusPath: string): Access =>
+  ({ req: { user } }) => {
+    if (process.env.CONTENT_PUBLIC_DRAFTS === 'true') return true
+    if (user && checkRole(['admin', 'editor'], user)) return true
 
-export const publishedOrEditor: Access = ({ req: { user } }) => {
-  if (allowPublicDrafts) return true
-  if (user && checkRole(['admin', 'editor'], user)) return true
+    return { [statusPath]: { equals: 'published' } }
+  }
 
-  return { _status: { equals: 'published' } }
-}
+/** Для самой коллекции content. */
+export const publishedOrEditor: Access = publishedByStatus('_status')

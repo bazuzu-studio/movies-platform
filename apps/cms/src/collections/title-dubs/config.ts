@@ -1,3 +1,4 @@
+import { publishedByStatus } from '@/access/publishedOrEditor'
 import { admin } from '@/access/admin'
 import { editor } from '@/access/editor'
 import type { CollectionConfig } from 'payload'
@@ -27,7 +28,8 @@ export const TitleDubs: CollectionConfig = {
     defaultColumns: ['content', 'voiceover', 'episodesCount', 'lastEpisode', 'kodikUpdatedAt'],
   },
   access: {
-    read: () => true,
+    // Только для опубликованных тайтлов — см. access/publishedOrEditor.ts.
+    read: publishedByStatus('content._status'),
     create: editor,
     update: editor,
     delete: admin,
